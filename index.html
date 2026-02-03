@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>ALLISON 💖 ¿Quieres ser mi San Valentín?</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at top, #ff4d6d, #1b1b3a);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+      color: white;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(12px);
+      padding: 40px;
+      border-radius: 25px;
+      text-align: center;
+      width: 390px;
+      box-shadow: 0 0 45px rgba(255,77,109,0.7);
+      animation: appear 1.2s ease;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: scale(0.8) translateY(30px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    h1 { font-size: 28px; }
+    p { font-size: 18px; line-height: 1.6; }
+
+    .buttons {
+      margin-top: 25px;
+      position: relative;
+      height: 60px;
+    }
+
+    button {
+      padding: 12px 28px;
+      border-radius: 30px;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      position: absolute;
+      transition: 0.3s;
+    }
+
+    .yes {
+      background: #ff4d6d;
+      color: white;
+      left: 40px;
+    }
+
+    .no {
+      background: #6c757d;
+      color: white;
+      right: 40px;
+    }
+
+    .final {
+      display: none;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 22px;
+      animation: floatUp 5s linear infinite;
+      color: #ff4d6d;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(100vh) scale(0.6);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-10vh) scale(1.3);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🎶 Música (se activa con clic) -->
+  <audio id="music" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <h1>💖ALLISON 💖</h1>
+
+    <p>
+      Entre millones de personas,<br>
+      mi corazón hizo match contigo 💘<br><br>
+      ¿Quieres ser mi San Valentín?
+    </p>
+
+    <div class="buttons">
+      <button class="yes" onclick="accept()">Sí 💕</button>
+      <button class="no" onmouseover="escape(this)">No 🙃</button>
+    </div>
+
+    <div class="final" id="final">
+      <h1>🥰 Sabía que dirías que sí</h1>
+      <p>
+        Prometo cuidarte,<br>
+        hacerte sonreír<br>
+        y amarte cada día 💖
+      </p>
+    </div>
+  </div>
+
+  <script>
+    function accept() {
+      document.querySelector(".buttons").style.display = "none";
+      document.getElementById("final").style.display = "block";
+
+      // 🔊 Reproducir música (permitido por el navegador)
+      const music = document.getElementById("music");
+      music.volume = 0.5;
+      music.play();
+
+      createHearts();
+    }
+
+    function escape(btn) {
+      const x = Math.random() * 280;
+      const y = Math.random() * 40;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    function createHearts() {
+      for (let i = 0; i < 35; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+      }
+    }
+  </script>
+
+</body>
+</html>
